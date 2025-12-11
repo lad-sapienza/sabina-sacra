@@ -1,0 +1,318 @@
+---
+title: "Crediti"
+date: "2023-10-01"
+slug: "sa/crediti"
+description: "About us"
+menu_position: 1
+project: "SA"
+---
+
+import { Card, Col, Row, Badge, OverlayTrigger, Tooltip, ButtonGroup, Button } from "react-bootstrap";
+import LogoBar from "../components/LogoBar";
+
+<LogoBar />
+
+# NOME DEL PROGETTO DI SA
+
+Cultural Heritage Active Innovation for Sustainable Society  
+- Codice Progetto: `PE0000020`  
+- CUP: `B53C22003780006`  
+- Fondazione Changes, presso Sapienza Università di Roma  
+
+- Presidente: prof. Marco Mancini  
+- Spoke leader: Università di Bari "Aldo Moro"  
+- Coordinatore scientifico: prof. Giuliano Volpe  
+
+**WorkPackage 5 "Itinerari del Sacro lungo l'Aniene"**  
+- PI: prof. Orazio Carpenzano  
+
+---
+
+<div className="mb-3">
+  Il progetto nasce dall’attività di ricerca del
+  <a
+    href="https://www.antichita.uniroma1.it/"
+    className="text-decoration-none ms-1 text-primary"
+  >
+    Dipartimento di Scienze dell’Antichità
+  </a>
+  della Sapienza Università di Roma, ed è inserito nell’ambito di un intervento finanziato dal
+  Piano Nazionale di Ripresa e Resilienza (PNRR), promosso e coordinato dalla
+  <a
+    href="https://www.fondazionechanges.org"
+    className="text-decoration-none ms-1 text-primary"
+  >
+    Fondazione CHANGES
+  </a>
+  .
+</div>
+
+<div className="my-5 border-top"></div>
+
+<ButtonGroup className="d-flex justify-content-center mb-5">
+  <Button 
+    variant="outline-primary" 
+    className="me-3 rounded-pill px-4 py-2" 
+    onClick={() => document.getElementById("responsabile-scientifico").scrollIntoView({ behavior: "smooth" })}>
+    Responsabili Scientifici
+  </Button>
+  <Button 
+    variant="outline-secondary" 
+    className="me-3 rounded-pill px-4 py-2" 
+    onClick={() => document.getElementById("collaboratori").scrollIntoView({ behavior: "smooth" })}>
+    Collaboratori Scientifici
+  </Button>
+  <Button 
+    variant="outline-dark" 
+    className="rounded-pill px-4 py-2" 
+    onClick={() => document.getElementById("supervisori").scrollIntoView({ behavior: "smooth" })}>
+    Supervisori
+  </Button>
+</ButtonGroup>
+
+<div id="responsabile-scientifico" className="text-center my-5">
+  <Badge bg="primary" className="fs-5 px-3 py-2 rounded-pill">Responsabili scientifici</Badge>
+</div>
+
+<Row className="g-4 mb-5 justify-content-center">
+  {[
+    {
+      name: "Andrea Cucchiarelli",
+      subtitle: "Professore di Letteratura latina alla Sapienza Università di Roma",
+      link: "#",
+      img: "/images/a_cucchiarelli.png",
+    },
+    {
+      name: "Andrea Cardarelli",
+      subtitle: "Professore ordinario di Preistoria e Protostoria alla Sapienza Università di Roma",
+      link: "#",
+      img: "/images/a_cardarelli.png",
+    },
+  ].map((person) => (
+    <Col sm={6} md={5} lg={4} key={person.name}>
+      <OverlayTrigger
+        overlay={<Tooltip id={`responsabile-${person.name}-tooltip`}>{person.subtitle}</Tooltip>}
+      >
+        <a
+          href={person.link}
+          className="text-decoration-none"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Card
+            className="h-100 text-center p-3 border shadow-sm rounded-4 hover-card"
+            style={{ backgroundColor: "#e9f2ff", borderColor: "#1d4e89" }}
+          >
+            <div className="d-flex justify-content-center py-3">
+              <img
+                src={person.img}
+                alt={person.name}
+                className="rounded-circle shadow"
+                style={{
+                  width: "120px",
+                  height: "120px",
+                  objectFit: "cover",
+                  border: "3px solid #1d4e89",
+                }}
+              />
+            </div>
+            <Card.Body>
+              <Card.Title
+                className="fs-5 fw-bold"
+                style={{ color: "#1d4e89" }}
+              >
+                {person.name}
+              </Card.Title>
+              {person.subtitle && (
+                <Card.Text className="small text-muted mt-2">
+                  {person.subtitle}
+                </Card.Text>
+              )}
+            </Card.Body>
+          </Card>
+        </a>
+      </OverlayTrigger>
+    </Col>
+  ))}
+</Row>
+
+<div className="my-5 border-top"></div>
+
+<div id="collaboratori" className="text-center my-5">
+  <Badge bg="secondary" className="fs-5 px-3 py-2 rounded-pill">Collaboratori Scientifici</Badge>
+</div>
+
+<Row className="g-4 mb-5 justify-content-center">
+  {[
+    {
+      name: "Federico Corradi",
+      subtitle:
+        "Dottorando in Archeologia (curriculum Etruscologia) presso la Sapienza Università di Roma",
+      link: "#",
+      img: "/images/f_corradi.jpg",
+    },
+    {
+      name: "Martina Farese",
+      subtitle:
+        "Docente presso il Dipartimento di Lettere e culture moderne della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/m_farese.png",
+    },
+    { name: "F. Franciotti", subtitle: "", link: "#", img: "/images/f_franciotti.png" },
+    { name: "G. Galanti", subtitle: "", link: "#", img: "/images/g_galanti.png" },
+    { name: "C. Ilari", subtitle: "", link: "#", img: "/images/c_ilari.png" },
+    { name: "A. Medici", subtitle: "", link: "#", img: "/images/a_medici.png" },
+    { name: "F. Moschetto", subtitle: "", link: "#", img: "/images/f_moschetto.png" },
+    { name: "N. Sabina", subtitle: "", link: "#", img: "/images/n_sabina.png" },
+  ].map((person) => (
+    <Col xs={6} md={4} lg={3} key={person.name}>
+      <OverlayTrigger
+        overlay={<Tooltip id={`${person.name}-tooltip`}>{person.subtitle}</Tooltip>}
+      >
+        <a
+          href={person.link}
+          className="text-decoration-none"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Card
+            className="h-100 text-center p-3 border shadow-sm rounded-4 hover-card"
+            style={{ backgroundColor: "#e9f2ff", borderColor: "#1d4e89" }}
+          >
+            <div className="d-flex justify-content-center py-3">
+              <img
+                src={person.img}
+                alt={person.name}
+                className="rounded-circle shadow"
+                style={{
+                  width: "100px",
+                  height: "100px",
+                  objectFit: "cover",
+                  border: "3px solid #1d4e89",
+                }}
+              />
+            </div>
+            <Card.Body>
+              <Card.Title
+                className="fs-6 fw-bold"
+                style={{ color: "#1d4e89" }}
+              >
+                {person.name}
+              </Card.Title>
+              {person.subtitle && (
+                <Card.Text className="small text-muted mt-2">
+                  {person.subtitle}
+                </Card.Text>
+              )}
+            </Card.Body>
+          </Card>
+        </a>
+      </OverlayTrigger>
+    </Col>
+  ))}
+</Row>
+
+<div className="my-5 border-top"></div>
+
+<div id="supervisori" className="text-center my-5">
+  <Badge bg="dark" className="fs-5 px-3 py-2 rounded-pill">Supervisori</Badge>
+</div>
+
+<Row className="g-4 mb-5 justify-content-center">
+  {[
+    {
+      name: "Luca Alessandri",
+      subtitle:
+        "Archeologo, specialista della protostoria dell’Italia centrale, collaboratore della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/l_alessandri.png",
+    },
+    {
+      name: "Giorgia Maria Annoscia",
+      subtitle:
+        "Professore associato di Archeologia cristiana, tardoantica e medievale presso il Dipartimento di Scienze dell’Antichità, Facoltà di Lettere e Filosofia, Sapienza Università di Roma",
+      link: "#",
+      img: "/images/gm_annoscia.png",
+    },
+    {
+      name: "Maria Cristina Biella",
+      subtitle:
+        "Archeologa, ricercatrice in Civiltà dell’Italia preromana ed Etruscologia alla Sapienza Università di Roma",
+      link: "#",
+      img: "/images/mc_biella.png",
+    },
+    {
+      name: "Giuseppe La Bua",
+      subtitle:
+        "Professore associato di Lingua e letteratura latina presso la Sapienza Università di Roma",
+      link: "#",
+      img: "/images/g_labua.png",
+    },
+    {
+      name: "Domenico Palombi",
+      subtitle:
+        "Professore associato di Archeologia classica presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/d_palombi.png",
+    },
+    {
+      name: "Alessandra Ten",
+      subtitle:
+        "Professoressa associata di Rilievo e analisi tecnica dei monumenti antichi alla Sapienza Università di Roma",
+      link: "#",
+      img: "/images/a_ten.png",
+    },
+    {
+      name: "Francesco Ursini",
+      subtitle:
+        "Professore associato di Lingua e letteratura latina presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/f_ursini.png",
+    },
+  ].map((person) => (
+    <Col xs={6} md={4} lg={3} key={person.name}>
+      <OverlayTrigger
+        overlay={<Tooltip id={`${person.name}-tooltip`}>{person.subtitle}</Tooltip>}
+      >
+        <a
+          href={person.link}
+          className="text-decoration-none"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Card
+            className="h-100 text-center p-3 border shadow-sm rounded-4 hover-card"
+            style={{ backgroundColor: "#e9f2ff", borderColor: "#1d4e89" }}
+          >
+            <div className="d-flex justify-content-center py-3">
+              <img
+                src={person.img}
+                alt={person.name}
+                className="rounded-circle shadow"
+                style={{
+                  width: "100px",
+                  height: "100px",
+                  objectFit: "cover",
+                  border: "3px solid #1d4e89",
+                }}
+              />
+            </div>
+            <Card.Body>
+              <Card.Title
+                className="fs-6 fw-bold"
+                style={{ color: "#1d4e89" }}
+              >
+                {person.name}
+              </Card.Title>
+              {person.subtitle && (
+                <Card.Text className="small text-muted mt-2">
+                  {person.subtitle}
+                </Card.Text>
+              )}
+            </Card.Body>
+          </Card>
+        </a>
+      </OverlayTrigger>
+    </Col>
+  ))}
+</Row>

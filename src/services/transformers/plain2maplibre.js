@@ -1,10 +1,8 @@
-// Mappa degli operatori da Directus a MapLibre
-
-// Mappa dei connettori logici
+// Connettori logici
 const connector_map = {
   _and: "all",
   _or: "any",
-}
+};
 
 /**
  * Trasforma un plain object in una espressione compatibile con MapLibre
@@ -13,74 +11,71 @@ const connector_map = {
  * @param {Array} plain   Array di oggetti con chiavi 'field', 'operator' e 'value'
  * @returns {Array}       Array compatibile con MapLibre Style Expression
  */
-
 const plain2maplibre = (conn, plain) => {
-  const maplibre = []
+  const maplibre = [];
+  const logicalConnector = connector_map[conn] || "any";
+  maplibre.push(logicalConnector);
 
-  // Usa il connettore logico passato dalla funzione (default: "any")
-  const logicalConnector = connector_map[conn] || "any"
-  maplibre.push(logicalConnector)
-
-  plain.forEach(el => {
-    const operator = el.operator || "_eq" // Default operator
+  (plain || []).forEach((el) => {
+    const operator = el.operator || "_eq";
     switch (operator) {
       case "_eq":
-        maplibre.push(["==", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push(["==", ["get", el.field], ["literal", el.value]]);
+        break;
       case "_neq":
-        maplibre.push(["!=", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push(["!=", ["get", el.field], ["literal", el.value]]);
+        break;
       case "_lt":
-        maplibre.push(["<", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push(["<", ["get", el.field], ["literal", el.value]]);
+        break;
       case "_lte":
-        maplibre.push(["<=", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push(["<=", ["get", el.field], ["literal", el.value]]);
+        break;
       case "_gt":
-        maplibre.push([">", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push([">", ["get", el.field], ["literal", el.value]]);
+        break;
       case "_gte":
-        maplibre.push([">=", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push([">=", ["get", el.field], ["literal", el.value]]);
+        break;
       case "_in":
-        maplibre.push(["in", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push(["in", ["get", el.field], ["literal", el.value]]);
+        break;
       case "_nin":
-        maplibre.push(["!in", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push(["!in", ["get", el.field], ["literal", el.value]]);
+        break;
       case "_icontains":
         maplibre.push([
           ">=",
           ["index-of", el.value.toLowerCase(), ["downcase", ["get", el.field]]],
           0,
-        ])
-        break
+        ]);
+        break;
       case "_contains":
-        maplibre.push([">=", ["index-of", el.value, ["get", el.field]], 0])
-        break
+        maplibre.push([">=", ["index-of", el.value, ["get", el.field]], 0]);
+        break;
       case "_ncontains":
-        maplibre.push(["<", ["index-of", el.value, ["get", el.field]], 0])
-        break
+        maplibre.push(["<", ["index-of", el.value, ["get", el.field]], 0]);
+        break;
       case "_starts_with":
         maplibre.push([
           "==",
           ["slice", ["get", el.field], 0, el.value.length],
           ["literal", el.value],
-        ])
-        break
+        ]);
+        break;
       case "_istarts_with":
         maplibre.push([
           "==",
           ["slice", ["downcase", ["get", el.field]], 0, el.value.length],
           ["literal", el.value.toLowerCase()],
-        ])
-        break
+        ]);
+        break;
       case "_nstarts_with":
         maplibre.push([
           "!",
           ["==", ["slice", ["get", el.field], 0, el.value.length], el.value],
-        ])
-        break
+        ]);
+        break;
       case "_nistarts_with":
         maplibre.push([
           "!",
@@ -89,28 +84,28 @@ const plain2maplibre = (conn, plain) => {
             ["slice", ["downcase", ["get", el.field]], 0, el.value.length],
             el.value.toLowerCase(),
           ],
-        ])
-        break
+        ]);
+        break;
       case "_ends_with":
         maplibre.push([
           "==",
           ["slice", ["get", el.field], -el.value.length],
           ["literal", el.value],
-        ])
-        break
+        ]);
+        break;
       case "_iends_with":
         maplibre.push([
           "==",
           ["slice", ["downcase", ["get", el.field]], -el.value.length],
           ["literal", el.value.toLowerCase()],
-        ])
-        break
+        ]);
+        break;
       case "_nends_with":
         maplibre.push([
           "!",
           ["==", ["slice", ["get", el.field], -el.value.length], el.value],
-        ])
-        break
+        ]);
+        break;
       case "_niends_with":
         maplibre.push([
           "!",
@@ -119,28 +114,27 @@ const plain2maplibre = (conn, plain) => {
             ["slice", ["downcase", ["get", el.field]], -el.value.length],
             el.value.toLowerCase(),
           ],
-        ])
-        break
+        ]);
+        break;
       case "_empty":
-        maplibre.push(["==", ["get", el.field], ""])
-        break
+        maplibre.push(["==", ["get", el.field], ""]);
+        break;
       case "_nempty":
-        maplibre.push(["!=", ["get", el.field], ""])
-        break
+        maplibre.push(["!=", ["get", el.field], ""]);
+        break;
       case "_null":
-        maplibre.push(["==", ["get", el.field], null])
-        break
+        maplibre.push(["==", ["get", el.field], null]);
+        break;
       case "_nnull":
-        maplibre.push(["!=", ["get", el.field], null])
-        break
+        maplibre.push(["!=", ["get", el.field], null]);
+        break;
       default:
-        // Fallback per operatori sconosciuti: usa _eq come predefinito
-        maplibre.push(["==", ["get", el.field], ["literal", el.value]])
-        break
+        maplibre.push(["==", ["get", el.field], ["literal", el.value]]);
+        break;
     }
-  })
+  });
 
-  return maplibre
-}
+  return maplibre;
+};
 
-export default plain2maplibre
+export default plain2maplibre;

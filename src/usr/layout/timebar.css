@@ -1,0 +1,203 @@
+/* src/usr/layout/timebar.css */
+
+.timebar {
+  border-radius: 0.9rem;
+  border: 1px solid #e5e7eb;
+  background-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  min-width: 72px;
+  max-width: 380px;
+}
+
+.timebar-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.timebar-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #4b5563;
+}
+
+/* Track wrapper */
+
+.timebar-track-wrap {
+  position: relative;
+  padding: 4px 0;
+}
+
+.timebar-track-wrap-vertical {
+  --timebar-height: 220px;
+  width: 3.25rem;
+  height: var(--timebar-height);
+  margin: 0 auto;
+}
+
+/* Track */
+
+.timebar-track {
+  position: relative;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timebar-track-vertical {
+  width: 6px;
+  height: 100%;
+  margin: 0 auto;
+  background-color: #f3f4f6;
+}
+
+/* Segmenti colorati di sfondo per i periodi */
+
+.timebar-track-zones {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.timebar-zone {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  opacity: 0.7; /* colori tenui */
+}
+
+/* Range selezionato (solo per la geometria; lo facciamo trasparente) */
+
+.timebar-range-fill {
+  position: absolute;
+  border-radius: 999px;
+  box-shadow: none;
+  z-index: 1;
+}
+
+.timebar-range-fill-vertical {
+  width: 100%;
+  background-color: transparent; /* nessuna barra blu */
+  pointer-events: none;
+}
+
+/* Slider */
+
+.timebar-input {
+  position: absolute;
+  left: 50%;
+  width: var(--timebar-height);
+  appearance: none;
+  outline: none;
+  background: transparent;
+  pointer-events: none; /* solo i thumb prendono i click */
+  transform: translate(-50%, -50%) rotate(-90deg);
+  z-index: 3;
+}
+
+.timebar-input-vertical {
+  top: 50%;
+  height: 40px;
+}
+
+/* Track "trasparente" per gli input */
+
+.timebar input[type="range"]::-webkit-slider-runnable-track {
+  background: transparent;
+}
+.timebar input[type="range"]::-moz-range-track {
+  background: transparent;
+}
+
+/* Thumb */
+
+.timebar input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0d6efd;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.15);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.timebar input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #0d6efd;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.15);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Contenitore delle tacche */
+
+.timebar-period-ticks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* base comune per ogni tacca */
+
+.timebar-period-tick {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  transform: translateY(50%);
+  font-size: 0.65rem;
+  color: #4b5563;
+  pointer-events: auto; /* per tooltip nativo */
+}
+
+/* sinistra */
+
+.timebar-period-tick-left {
+  left: -0.55rem;
+  justify-content: flex-end;
+}
+
+.timebar-period-tick-left .timebar-period-tick-line {
+  order: 2;
+}
+.timebar-period-tick-left .timebar-period-tick-label {
+  order: 1;
+  margin-right: 0.15rem;
+}
+
+/* destra */
+
+.timebar-period-tick-right {
+  right: -0.55rem;
+  justify-content: flex-start;
+}
+
+.timebar-period-tick-right .timebar-period-tick-line {
+  order: 1;
+}
+.timebar-period-tick-right .timebar-period-tick-label {
+  order: 2;
+  margin-left: 0.15rem;
+}
+
+.timebar-period-tick-line {
+  width: 6px;
+  height: 1px;
+  background-color: #9ca3af;
+}
+
+.timebar-period-tick-label {
+  font-weight: 600;
+}
+
+/* Riga valori */
+
+.timebar-values {
+  margin-top: 6px;
+}

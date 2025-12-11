@@ -5,112 +5,324 @@ slug: "home"
 description: "Homepage project"
 ---
 
-import { Link } from "gatsby";
-import { Container, Row, Col, Card } from "react-bootstrap";
-import { Signpost, GeoAlt, Building, People, PeopleFill, JournalText } from 'react-bootstrap-icons';
-import LogoBar from "../components/LogoBar"
-import Collabora from "../components/collabora"
+import { Link, withPrefix } from "gatsby";
+import { Container, Row, Col, Card, Button } from "react-bootstrap";
+import { Map, Compass, People } from "react-bootstrap-icons";
+import { MapLibre, VectorLayerLibre } from "../../modules/scms.js";
+import StemmiList from "../components/StemmiList.js";
+import {
+  ICONS_SARAS,
+  ICONS_SA,
+  ICON_IMAGE_EXPR_SARAS,
+  ICON_IMAGE_EXPR_SA,
+  MIN_ZOOM,
+  ICON_SIZE_EXPR
+} from "../components/atlante_icons.js";
+import LegendFilter from "../components/LegendFilter.js";
+import Timebar from "../../modules/graph/timebar.js";
 
-<LogoBar />
+<section className="landing-hero py-5">
+  <Container>
+    <Row className="align-items-center g-4">
+      <Col md={7}>
+        <p className="hero-eyebrow text-primary mb-2">
+          Atlanti digitali del sacro
+        </p>
+        <h1 className="hero-title mb-3">
+          Atlanti del sacro tra Sabina e Valle dell’Aniene
+        </h1>
+        <p className="lead mb-3">
+          Questo sito vi condurrà alla scoperta dei siti archeologici, storici e
+          storico-religiosi di due valli contigue – la Valle dell’Aniene e la Sabina –
+          il cui destino storico, artistico e religioso si è spesso intrecciato.
+        </p>
+        <p className="mb-4 text-muted">
+          Due atlanti, indipendenti ma interrelati, vi guideranno grazie a una
+          grafica semplice e intuitiva e a una solida metodologia scientifica, nella
+          conoscenza di territori spesso conosciuti solo “in superficie”.
+        </p>
 
-{/* Hero section - tutto il testo incluso */}
-<Container className="py-5 mb-5 px-0">
-  <div className="text-center mb-4">
-    <h1 className="fw-bold text-primary">PANORAMI DI DIVERSITÀ</h1>
-    <hr className="mx-auto bg-primary b-0" style={{width: '80px', height: '2px', opacity: 1 }} />
-    <p className="lead mb-4">Ebrei, Cristiani e spazio Sacro tra Sabina e Valle dell'Aniene</p>
-  </div>
-
-  <Card className="border-0 shadow-sm p-4">
-<p className="mb-3">
-    Il progetto nasce dall’attività di ricerca del 
-    <a href="https://saras.web.uniroma1.it/it" className="text-decoration-none ms-1 text-primary">Dipartimento di Storia Antropologia Religioni Arte Spettacolo (SARAS)</a> 
-    della Sapienza Università di Roma, ed è inserito nell’ambito di un intervento finanziato dal 
-    Piano Nazionale di Ripresa e Resilienza (PNRR), promosso e coordinato dalla 
-    <a href="https://www.fondazionechanges.org" className="text-decoration-none ms-1 text-primary">Fondazione CHANGES</a>.
-</p>
-
-    <p className="mb-3">Le azioni del Dipartimento si inseriscono prevalentemente nello <strong>Spoke 1</strong> - Historical landscapes, traditions and cultural identities, 
-    e in particolare nel <strong>Work Package (WP) 5</strong> ("Archeologia del Sacro lungo l'Aniene"), linea tematica 3: "Panorami di diversità: Ebrei, Cristiani e 
-    spazio Sacro tra Sabina e Valle dell'Aniene dalla Tarda Antichità all'Età Contemporanea".</p>
-
-    <p className="mb-3"><em>Il fine primario del progetto è la valorizzazione di questi territori, promuovendone la conoscenza e contribuendo anche alla mitigazione del fenomeno 
-    dell'iperturismo, attraverso un'originale ricerca storica e culturale.</em></p>
-
-    <hr className="my-4" />
-
-    <p className="">
-      Oltre al Dipartimento SARAS, il WP5 ha visto la partecipazione dei Dipartimenti di Architettura e Progetto (DIAP), 
-      di Storia Disegno e Restauro dell'Architettura (DSRA) e Scienze dell'Antichità (SA). Il PI del WP5 è Orazio Carpenzano (DIAP), 
-      mentre i co-PI dei singoli Dipartimenti sono Alessandra Capuano (DIAP), Daniela Esposito (DSRA), Andrea Cucchiarelli (SA) e Paola Buzi (SARAS).
-    </p>
-  </Card>
-</Container>
-
-{/* Sezione numeri del progetto */}
-<Container className="my-5">
-  <h2 className="text-center fw-light mb-5 position-relative">
-    <span className="px-3 bg-white text-primary position-relative z-1">Esplora il progetto</span>
-    <span className="position-absolute top-50 start-0 end-0 border-top border-primary opacity-50" style={{height: '1px'}}></span>
-  </h2>
-
-  
-  <Row className="g-4">
-    {[
-      { title: "Itinerari", count: 26, icon: <Signpost />, desc: "Percorsi tematici attraverso la storia e il Sacro", link: "/itinerari" },
-      { title: "Luoghi", count: 365, icon: <GeoAlt />, desc: "Siti di interesse storico e religioso catalogati", link: "/atlante" },
-      { title: "Monumenti", count: 240, icon: <Building />, desc: "Architetture sacre e testimonianze storiche", link: "/monumenti" },
-      { title: "Personaggi", count: 177, icon: <People />, desc: "Figure storiche che hanno plasmato il territorio", link: "/personaggi" }
-    ].map((item, idx) => (
-      <Col key={idx} md={3} sm={6}>
-        <Card className="h-100 border-0 shadow-sm text-center rounded-3">
-          <Card.Body className="d-flex flex-column justify-content-center p-4">
-            <div className="mb-3 mx-auto rounded-circle d-flex align-items-center justify-content-center bg-opacity-10 bg-primary text-primary" style={{width: '70px', height: '70px', fontSize: '1.75rem'}}>
-              {item.icon}
+        <Row className="g-3 hero-stats">
+          <Col xs={4}>
+            <div className="hero-stat-card">
+              <div className="icon-wrap">
+                <Map />
+              </div>
+              <div className="label">Atlanti</div>
+              <div className="value">2</div>
             </div>
-            <h3 className="mb-3 fw-bold text-primary">{item.count}</h3>
-            <Card.Title className="mb-2 fw-bold">{item.title}</Card.Title>
-            <Card.Text className="text-muted small mb-0">{item.desc}</Card.Text>
-            <Link to={item.link} className="stretched-link"></Link>
+          </Col>
+          <Col xs={4}>
+            <div className="hero-stat-card">
+              <div className="icon-wrap">
+                <Compass />
+              </div>
+              <div className="label">Luoghi e monumenti</div>
+              <div className="value">600+</div>
+            </div>
+          </Col>
+          <Col xs={4}>
+            <div className="hero-stat-card">
+              <div className="icon-wrap">
+                <People />
+              </div>
+              <div className="label">Progetti</div>
+              <div className="value">SARAS · SA</div>
+            </div>
+          </Col>
+        </Row>
+      </Col>
+
+      <Col md={5}>
+        <Card className="landing-hero-card shadow-lg border-0">
+          <Card.Body className="p-4">
+            <p className="text-uppercase small text-muted mb-1">
+              PNRR · Partenariato Esteso 5
+            </p>
+            <h2 className="h5 mb-3">
+              Archeologia del Sacro · WP5
+            </h2>
+            <p className="small mb-3">
+              Quanto troverete in queste pagine è il frutto delle attività che i due
+              Dipartimenti hanno svolto nell’ambito del progetto{" "}
+              <strong>PNRR, Missione 4 “Istruzione e ricerca” – Componente 2 “Dalla ricerca all’impresa”</strong>,
+              Partenariato Esteso 5 (“Cultura umanistica e patrimonio culturale come
+              laboratori di innovazione e creatività”),{" "}
+              <strong>Spoke 1 - Historical landscapes, traditions and cultural identities</strong>,
+              Work Package (WP) 5 “Archeologia del Sacro” (coordinato dal Prof. Orazio Carpenzano).
+            </p>
+            <Button
+              variant="primary"
+              size="sm"
+              className="rounded-pill px-4"
+              onClick={() => {
+                const el = document.getElementById("atlante");
+                if (el) el.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              Esplora la mappa interattiva
+            </Button>
           </Card.Body>
         </Card>
       </Col>
-    ))}
-  </Row>
-</Container>
+    </Row>
+  </Container>
+</section>
 
-{/* Sezione risorse e produzione scientifica */}
-<Container className="my-5">
-  <Row className="g-4">
-    {[
-      {
-        title: "Quadro istituzionale e team scientifico",
-        desc: "Scopri i membri del personale scientifico e accademico che hanno contribuito alla realizzazione e alla cura del progetto.",
-        icon: <PeopleFill />,
-        link: "/crediti",
-        button: "Scopri"
-      },
-      {
-        title: "Produzione Scientifica",
-        desc: "Pubblicazioni, studi e risultati della ricerca.",
-        icon: <JournalText />,
-        link: "/produzione",
-        button: "Scopri"
-      }
-    ].map((item, idx) => (
-      <Col key={idx} md={6}>
-        <Card className="h-100 border-0 shadow-sm d-flex flex-row align-items-center p-4">
-          <div className="me-4 rounded-circle d-flex align-items-center justify-content-center bg-opacity-10 bg-primary text-primary" style={{width: '80px', height: '80px', fontSize: '2rem', flexShrink: '0'}}>
-            {item.icon}
+<section className="atlas-section py-5 bg-light">
+  <Container>
+    <Row className="mb-4 align-items-center">
+      <Col md={8}>
+        <h2 className="mb-2 atlas-title">
+          Atlante congiunto Sabina – Valle dell’Aniene
+        </h2>
+        <p className="text-muted mb-0">
+          Un atlante interattivo che raccoglie luoghi e monumenti legati alla presenza
+          di comunità religiose tra Sabina e Valle dell’Aniene, integrando i dati dei
+          due progetti dipartimentali.
+        </p>
+      </Col>
+      <Col md={4} className="text-md-end mt-3 mt-md-0">
+        <div className="atlas-pill small text-muted">
+          Usa la barra temporale e i filtri per esplorare periodi, luoghi e tipologie
+          di monumenti.
+        </div>
+      </Col>
+    </Row>
+
+    <div className="mb-3">
+      <StemmiList />
+    </div>
+
+    <div className="position-relative rounded shadow atlas-map-wrapper" id="atlante">
+      <MapLibre
+        height="600px"
+        baseLayers={["CartoDb"]}
+        sprite="https://openmaptiles.github.io/osm-bright-gl-style/sprite"
+      >
+        <div className="position-absolute top-0 start-0 m-2" style={{ zIndex: 1100 }}>
+          <Timebar
+            title="Periodo"
+            domain={[-6000, 2000]}
+            step={1}
+            targets={["monumenti_saras", "monumenti_sa"]}
+            fields={["anno_inizio", "periodo_fine"]}
+            mode="interval"
+            orientation="vertical"
+            height={220}
+          />
+        </div>
+
+        <VectorLayerLibre
+          name="Luoghi (bordo)"
+          source={{
+            directus: {
+              table: "luogo_di_interesse",
+              geoField: "poligoni",
+              queryString: "filter[tipologia][_eq]=luogo&fields=id,nome_luogo,poligoni&limit=-1",
+              transType: "geojson"
+            }
+          }}
+          checked
+          style={{
+            id: "luoghi_outline",
+            type: "line",
+            paint: { "line-color": "#000000", "line-width": 0.5 },
+            metadata: { label: "Luoghi (bordo)" }
+          }}
+        />
+
+        <VectorLayerLibre
+          name="Monumenti (SARAS)"
+          source={{
+            directus: {
+              table: "luogo_di_interesse",
+              geoField: "coordinate",
+              queryString: "filter[tipologia][_eq]=monumento&filter[project_group][_eq]=SARAS&fields=id,nome_luogo,caratteristica_di_dettaglio,anno_inizio,periodo_fine,coordinate,periodi_attestati.chrono_id.id,periodi_attestati.chrono_id.periodo&limit=-1",
+              transType: "geojson"
+            }
+          }}
+          checked
+          fitToContent
+          images={ICONS_SARAS}
+          style={{
+            id: "monumenti_saras",
+            type: "symbol",
+            minzoom: MIN_ZOOM,
+            layout: {
+              "icon-image": ICON_IMAGE_EXPR_SARAS,
+              "icon-size": ICON_SIZE_EXPR,
+              "icon-allow-overlap": false,
+              "icon-ignore-placement": false,
+              "icon-padding": 2
+            },
+            metadata: { label: "Monumenti (SARAS)" }
+          }}
+          popupTemplate="<strong>${nome_luogo}</strong><p>${caratteristica_di_dettaglio}</p><a href='/monumento/?tb=luogo_di_interesse&id=${id}'>Dettagli</a>"
+        />
+
+        <VectorLayerLibre
+          name="Monumenti (SA)"
+          source={{
+            directus: {
+              table: "luogo_di_interesse",
+              geoField: "coordinate",
+              queryString: "filter[tipologia][_eq]=monumento&filter[project_group][_eq]=SA&fields=id,nome_luogo,caratteristica_di_dettaglio,anno_inizio,periodo_fine,coordinate,periodi_attestati.chrono_id.id,periodi_attestati.chrono_id.periodo&limit=-1",
+              transType: "geojson"
+            }
+          }}
+          checked
+          images={ICONS_SA}
+          style={{
+            id: "monumenti_sa",
+            type: "symbol",
+            minzoom: MIN_ZOOM,
+            layout: {
+              "icon-image": ICON_IMAGE_EXPR_SA,
+              "icon-size": ICON_SIZE_EXPR,
+              "icon-allow-overlap": false,
+              "icon-ignore-placement": false,
+              "icon-padding": 2
+            },
+            metadata: { label: "Monumenti (SA)" }
+          }}
+          popupTemplate="<strong>${nome_luogo}</strong><p>${caratteristica_di_dettaglio}</p><a href='/monumento/?tb=luogo_di_interesse&id=${id}'>Dettagli</a>"
+        />
+      </MapLibre>
+
+      <div
+        className="position-absolute bottom-0 start-0 m-3"
+        style={{ zIndex: 1000, minWidth: "220px", maxWidth: "360px" }}
+      >
+        <LegendFilter />
+      </div>
+    </div>
+  </Container>
+</section>
+
+<section className="project-cards-section py-5">
+  <Container>
+    <Row className="mb-4">
+      <Col className="text-center">
+        <h2 className="mb-2">Scegli il progetto da esplorare</h2>
+        <p className="text-muted mb-0">
+          Gli atlanti sono consultabili separatamente, ciascuno con percorsi, luoghi,
+          monumenti e apparati specifici.
+        </p>
+      </Col>
+    </Row>
+
+    <Row className="g-4">
+      <Col md={6}>
+        <Card className="h-100 border-0 shadow-sm p-4 d-flex flex-column align-items-center text-center project-card project-card-saras">
+          <div
+            className="project-avatar mb-3"
+          >
+            <img
+              src={withPrefix("/images/saras.png")}
+              alt="Progetto SARAS"
+              className="img-fluid"
+            />
           </div>
-          <div>
-            <Card.Title className="h4 mb-3 fw-bold text-primary">{item.title}</Card.Title>
-            <Card.Text className="mb-3">{item.desc}</Card.Text>
-            <Link to={item.link} className="btn btn-sm mt-2 text-white" style={{background: '#8B0000', border: 'none'}}>{item.button}</Link>
-          </div>
+          <h2 className="h4 fw-bold mb-3 text-saras">Progetto SARAS</h2>
+          <p className="mb-4">
+            Il secondo atlante –{" "}
+            <strong>PANORAMI DI DIVERSITÀ: SPAZIO SACRO TRA SABINA E VALLE DELL’ANIENE TRA TARDA ANTICHITÀ E ALTO MEDIOEVO</strong> – è stato realizzato dal
+            <a
+              href="https://saras.web.uniroma1.it/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-decoration-none ms-1"
+            >
+              Dipartimento di Storia Antropologia Religioni Arte Spettacolo (SARAS)
+            </a>
+            della Sapienza Università di Roma.
+          </p>
+          <Button
+            as={Link}
+            to={withPrefix("/saras/home")}
+            className="mt-auto px-4 rounded-pill"
+            style={{ background: "#8B0000", border: "none" }}
+          >
+            Esplora il progetto SARAS
+          </Button>
         </Card>
       </Col>
-    ))}
-  </Row>
-  <Collabora />
-</Container>
+
+      <Col md={6}>
+        <Card className="h-100 border-0 shadow-sm p-4 d-flex flex-column align-items-center text-center project-card project-card-sa">
+          <div
+            className="project-avatar mb-3"
+          >
+            <img
+              src={withPrefix("/images/sa.png")}
+              alt="Progetto SA"
+              className="img-fluid"
+            />
+          </div>
+          <h2 className="h4 fw-bold mb-3 text-sa">Progetto SA</h2>
+          <p className="mb-4">
+            Il primo atlante – <strong>NOME DEL PROGETTO DI SA</strong> – è stato realizzato dal
+            <a
+              href="https://www.antichita.uniroma1.it/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-decoration-none ms-1"
+            >
+              Dipartimento di Scienze dell’Antichità
+            </a>
+            della Sapienza Università di Roma.
+          </p>
+          <Button
+            as={Link}
+            to={withPrefix("/sa/home_sa")}
+            className="mt-auto px-4 rounded-pill"
+            style={{ background: "#004080", border: "none" }}
+          >
+            Esplora il progetto SA
+          </Button>
+        </Card>
+      </Col>
+    </Row>
+  </Container>
+</section>

@@ -1,0 +1,151 @@
+---
+title: "Atlante della Sabina"
+date: "2024-10-26"
+slug: "saras/atlante"
+description: "Atlante della Sabina"
+menu_position: 2
+project: "SARAS"
+---
+
+import { MapLibre, VectorLayerLibre } from "../../modules/scms.js";
+import { Row, Col, Accordion } from "react-bootstrap";
+import StemmiList from "../components/StemmiList.js";
+import {
+  ICONS_SARAS,
+  ICON_IMAGE_EXPR_SARAS,
+  MIN_ZOOM,
+  ICON_SIZE_EXPR
+} from "../components/atlante_icons.js";
+import LegendFilter from "../components/LegendFilter.js";
+import Timebar from "../../modules/graph/timebar.js";
+
+# Esplora l'atlante
+
+<div className="bg-light p-4 rounded shadow-sm text-center">
+  <strong>Atlante interattivo della Sabina</strong><br/>
+  Un database GIS ad accesso aperto che restituisce visivamente un “Atlante delle diversità”:
+  luoghi e monumenti legati alla presenza di comunità religiose tra Sabina e Valle dell’Aniene.
+  <hr />
+  Vai subito a: 
+  <a className="btn btn-sm btn-outline-secondary ms-2" href="#icone-luoghi">icone dei comuni</a>
+  <a className="btn btn-sm btn-outline-secondary ms-2" href="#atlante">mappa interattiva</a>
+</div>
+
+<div className="text-end text-secondary">
+  Clicca sul selettore layer<br />per filtrare i monumenti in base<br />ai criteri stabiliti 👇
+</div>
+
+<div id="icone-luoghi">
+  <StemmiList />
+</div>
+
+<div className="position-relative" id="atlante">
+  <MapLibre
+    height="800px"
+    baseLayers={["CartoDb"]}
+    sprite="https://openmaptiles.github.io/osm-bright-gl-style/sprite"
+  >
+    <div className="position-absolute top-0 start-0 m-2" style={{ zIndex: 1100 }}>
+      <Timebar
+        title="Periodo"
+        domain={[-6000, 2000]}
+        step={1}
+        targets={["monumenti_saras"]}
+        fields={["anno_inizio", "periodo_fine"]}
+        mode="interval"
+        orientation="vertical"
+        height={220}
+      />
+    </div>
+
+    <VectorLayerLibre
+      name="Luoghi (bordo)"
+      source={{
+        directus: {
+          table: "luogo_di_interesse",
+          geoField: "poligoni",
+          queryString: "filter[tipologia][_eq]=luogo&fields=id,nome_luogo,poligoni&limit=-1",
+          transType: "geojson"
+        }
+      }}
+      checked
+      style={{
+        id: "luoghi_outline",
+        type: "line",
+        paint: { "line-color": "#000000", "line-width": 0.5 },
+        metadata: { label: "Luoghi (bordo)" }
+      }}
+    />
+
+    <VectorLayerLibre
+      name="Monumenti (SARAS)"
+      source={{
+        directus: {
+          table: "luogo_di_interesse",
+          geoField: "coordinate",
+          queryString: "filter[tipologia][_eq]=monumento&filter[project_group][_eq]=SARAS&fields=id,nome_luogo,caratteristica_di_dettaglio,anno_inizio,periodo_fine,coordinate,periodi_attestati.chrono_id.id,periodi_attestati.chrono_id.periodo&limit=-1",
+          transType: "geojson"
+        }
+      }}
+      checked
+      fitToContent
+      images={ICONS_SARAS}
+      style={{
+        id: "monumenti_saras",
+        type: "symbol",
+        minzoom: MIN_ZOOM,
+        layout: {
+          "icon-image": ICON_IMAGE_EXPR_SARAS,
+          "icon-size": ICON_SIZE_EXPR,
+          "icon-allow-overlap": false,
+          "icon-ignore-placement": false,
+          "icon-padding": 2
+        },
+        metadata: { label: "Monumenti (SARAS)" }
+      }}
+      popupTemplate="<strong>${nome_luogo}</strong><p>${caratteristica_di_dettaglio}</p><a href='/monumento/?tb=luogo_di_interesse&id=${id}'>Dettagli</a>"
+    />
+  </MapLibre>
+
+  <div
+    className="position-absolute bottom-0 start-0 m-3"
+    style={{ zIndex: 1000, minWidth: "220px", maxWidth: "360px" }}
+  >
+    <LegendFilter />
+  </div>
+</div>
+
+<Row className="my-4" id="dettagli">
+  <Col md={12}>
+    <div className="bg-light p-4 rounded shadow-sm">
+      <div className="text-center">
+        Cliccando su un qualsiasi elemento, è possibile ottenere informazioni di base come:
+        <strong> Nome luogo</strong> e <strong> Caratteristica di dettaglio</strong>.
+      </div>
+      <hr />
+      <div className="text-center">
+        L'atlante consente inoltre di <strong>filtrare i risultati</strong>, inserendo un nome o restringendo l’arco cronologico di interesse.
+      </div>
+      <hr />
+      <div className="text-center">
+        🔍 <strong>Cliccando su "Dettagli"</strong>, si aprirà una scheda più approfondita con diverse informazioni.
+      </div>
+      <Accordion>
+        <Accordion.Item eventKey="2">
+          <Accordion.Header>🏗️ <strong>Dati relativi ai monumenti</strong></Accordion.Header>
+          <Accordion.Body>
+            - <strong>Caratteristica di dettaglio</strong><br/>
+            - <strong>Anno di inizio</strong> e <strong>Periodo di fine</strong><br/>
+            - Collegamenti ai luoghi in cui il monumento è situato
+          </Accordion.Body>
+        </Accordion.Item>
+        <Accordion.Item eventKey="3">
+          <Accordion.Header>🗂️ <strong>Altre informazioni disponibili</strong></Accordion.Header>
+          <Accordion.Body>
+            - <strong>Fonti</strong> · <strong>Persone</strong> · <strong>Itinerari</strong> · <strong>Note</strong> · <strong>Immagini</strong>
+          </Accordion.Body>
+        </Accordion.Item>
+      </Accordion>
+    </div>
+  </Col>
+</Row>

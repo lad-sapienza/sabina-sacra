@@ -1,64 +1,254 @@
-.record-container {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-  }
-  
-  .text-container {
-    flex: 1 1 60%;
-    min-width: 300px;
-  }
-  
-  .image-container {
-    flex: 1 1 35%;
-    min-width: 200px;
-  }
-  
-  
-  .collapsible {
-    background-color: #f1f1f1;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    padding: 10px;
-    margin-top: 10px;
-  }
-  
-  .collapsible-btn {
-    background-color: #007bff;
-    color: white;
-    cursor: pointer;
-    padding: 10px;
-    border: none;
-    text-align: left;
-    outline: none;
-    font-size: 15px;
-    transition: background-color 0.3s ease;
-  }
-  
-  .collapsible-btn:hover {
-    background-color: #0056b3;
-  }
-  
-  .content {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.2s ease-out;
-    padding: 0 10px;
-  }
-  
-  input[type="checkbox"] {
-    display: none; /* Nascondi il checkbox */
-  }
-  
-  input[type="checkbox"]:checked + .collapsible-btn + .content {
-    max-height: 200px; /* Imposta un'altezza massima per l'espansione */
-    overflow: auto; /* Aggiungi scroll se necessario */
-  }
-  .image-container {
-    display: flex;
-    justify-content: center; /* Centra l'immagine orizzontalmente */
-    margin-top: 1rem; /* Spazio sopra l'immagine */
+/* ====== layout base ====== */
+.record-container{display:flex;flex-wrap:wrap;gap:20px}
+.text-container{flex:1 1 60%;min-width:300px}
+.image-container{flex:1 1 35%;min-width:200px;display:flex;justify-content:center;margin-top:1rem}
+
+/* ====== collapsible “povero” ====== */
+.collapsible{background:#f1f1f1;border:1px solid #ccc;border-radius:5px;padding:10px;margin-top:10px}
+.collapsible-btn{background:#007bff;color:#fff;cursor:pointer;padding:10px;border:none;text-align:left;outline:none;font-size:15px;transition:background-color .3s ease}
+.collapsible-btn:hover{background:#0056b3}
+.content{max-height:0;overflow:hidden;transition:max-height .2s ease-out;padding:0 10px}
+input[type="checkbox"]{display:none}
+input[type="checkbox"]:checked + .collapsible-btn + .content{max-height:200px;overflow:auto}
+
+/* ====== legenda: tondino “solo bordo” (se servisse) ====== */
+.legend-dot{width:30px;height:30px;border-radius:50%;background:transparent;border:2px solid #6c757d;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 2px rgba(0,0,0,.08);overflow:hidden}
+.legend-dot img{width:18px;height:18px;object-fit:contain;display:block}
+.legend-dot.dot-saras{border-color:#990033}
+.legend-dot.dot-sa{border-color:#0d6efd}
+
+/* ====== legenda icone + tooltip multilinea ====== */
+.legend-icons{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}
+.legend-icon{width:36px;height:36px;border-radius:50%;background:transparent;border:2px solid #6c757d33;display:inline-flex;align-items:center;justify-content:center;position:relative;cursor:pointer}
+.legend-icon img{width:24px;height:24px;object-fit:contain;display:block}
+
+/* stato attivo (cliccato) */
+.legend-icon.is-active{border-color:#0d6efd;box-shadow:0 0 0 3px rgba(13,110,253,.2)}
+
+/* tooltip verticale, non tagliato e con \n su più righe */
+.legend-icon[data-title]{position:relative}
+.legend-icon[data-title]:hover::after{
+  content:attr(data-title);
+  white-space:pre-line;
+  position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);
+  background:rgba(33,37,41,.95);color:#fff;font-size:.85rem;line-height:1.25;padding:8px 10px;border-radius:6px;
+  box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:1001;max-width:280px;pointer-events:none
+}
+.legend-icon[data-title]:hover::before{
+  content:"";position:absolute;left:50%;bottom:100%;transform:translateX(-50%);
+  border:6px solid transparent;border-top-color:rgba(33,37,41,.95)
 }
 
+/* ====== toolbar filtro stemmi ====== */
+.stemmi-toolbar{display:flex;align-items:center;gap:.5rem;margin:.5rem 0 1rem}
 
-  
+/* ====== box stemmi (collassabile) ====== */
+.stemmi-wrapper{--row-h:148px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.05);padding:.75rem;margin:1rem 0}
+.stemmi-header{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-bottom:.5rem;padding-bottom:.5rem;border-bottom:1px dashed #e5e7eb}
+.stemmi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.75rem;transition:max-height .25s ease}
+.stemmi-wrapper.is-collapsed .stemmi-grid{max-height:var(--row-h);overflow:hidden;position:relative}
+.stemmi-wrapper.is-collapsed .stemmi-grid::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28px;pointer-events:none;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
+
+/* ====== card stemma ====== */
+.stemma-card{display:flex;flex-direction:column;align-items:center;gap:.4rem;padding:.6rem .4rem;border-radius:.8rem;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.08);text-decoration:none!important;transition:transform .12s ease,box-shadow .12s ease;min-height:calc(var(--row-h) - .5rem)}
+.stemma-card:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.stemma-badge{width:56px;height:56px;border-radius:50%;box-shadow:0 0 0 2px rgba(0,0,0,.12);background:transparent;object-fit:contain}
+.stemma-name{font-size:.8rem;line-height:1.15;color:#2d2d2d;max-width:100%;text-align:center;overflow-wrap:anywhere}
+
+/* bottone pin (view on map) */
+.map-pin-btn{border:0;background:transparent;padding:.15rem .25rem;border-radius:.4rem;color:#0d6efd;display:inline-flex;align-items:center;justify-content:center}
+.map-pin-btn:hover{background:#e7f1ff;cursor:pointer}
+
+/* fallback iniziali */
+.stemma-fallback{font-weight:600;color:#555}
+
+/* contenitore della legenda (per comodità di stile locale) */
+.legend-filter .btn{font-weight:600}
+
+/* Stemmi come marker DOM sulla mappa (nessun CORS necessario) */
+.stemma-marker {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px rgba(0,0,0,.25);
+  background: #fff;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+}
+
+.stemma-marker img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+  border-radius: 50%;
+}
+
+/* rimozione sottolineature e focus pulito */
+.stemma-marker-link {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  text-decoration: none;
+  outline: none;
+}
+.stemma-marker-link:focus-visible {
+  box-shadow: 0 0 0 2px #0d6efd;
+  border-radius: 50%;
+}
+
+/* === Landing homepage === */
+
+.landing-hero {
+  background:
+    radial-gradient(circle at top left, rgba(139, 0, 0, 0.05), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(0, 64, 128, 0.06), transparent 55%),
+    #f8f4e9;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.landing-hero .hero-title {
+  font-weight: 700;
+  font-size: clamp(2rem, 2.5vw + 1.2rem, 2.7rem);
+  color: #5a3921;
+}
+
+.landing-hero .hero-eyebrow {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hero-stats {
+  margin-top: 1.5rem;
+}
+
+.hero-stat-card {
+  background-color: rgba(255, 255, 255, 0.85);
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 0.25rem 0.6rem rgba(0, 0, 0, 0.04);
+  text-align: left;
+}
+
+.hero-stat-card .icon-wrap {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background-color: #f0e2d1;
+  color: #8b0000;
+  margin-bottom: 0.25rem;
+}
+
+.hero-stat-card .label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #7c7166;
+}
+
+.hero-stat-card .value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #5a3921;
+}
+
+.landing-hero-card {
+  border-radius: 1.25rem;
+  background: #ffffff;
+}
+
+/* === Atlante congiunto === */
+
+.atlas-section {
+  border-top: 1px solid rgba(0, 0, 0, 0.03);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.atlas-section .atlas-title {
+  font-weight: 600;
+  color: #5a3921;
+}
+
+.atlas-pill {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px dashed rgba(0, 0, 0, 0.12);
+  background-color: #ffffff;
+}
+
+.atlas-map-wrapper {
+  background: #e7edf3;
+}
+
+/* === Card progetti === */
+
+.project-cards-section {
+  background-color: #fff;
+}
+
+.project-card {
+  border-radius: 1.25rem;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.08);
+}
+
+.project-avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 3px solid rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #ffffff;
+}
+
+.project-avatar img {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+}
+
+/* colori specifici dei progetti */
+
+.project-card-saras {
+  background: radial-gradient(circle at top left, rgba(139, 0, 0, 0.04), #ffffff);
+}
+
+.project-card-sa {
+  background: radial-gradient(circle at top right, rgba(0, 64, 128, 0.04), #ffffff);
+}
+
+.text-saras {
+  color: #8b0000;
+}
+
+.text-sa {
+  color: #004080;
+}
+
+/* responsive piccoli aggiustamenti */
+
+@media (max-width: 767.98px) {
+  .landing-hero {
+    text-align: center;
+  }
+
+  .hero-stat-card {
+    text-align: center;
+  }
+}
