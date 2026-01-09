@@ -20,6 +20,9 @@ import {
 } from "../components/atlante_icons.js";
 import LegendFilter from "../components/LegendFilter.js";
 import Timebar from "../../modules/graph/timebar.js";
+import ProjectNavSync, { setCurrentProject } from "../components/ProjectNavSync.js";
+
+<ProjectNavSync />
 
 <section className="landing-hero py-5">
   <Container>
@@ -281,6 +284,7 @@ import Timebar from "../../modules/graph/timebar.js";
           <Button
             as={Link}
             to={withPrefix("/saras/home")}
+            onClick={() => setCurrentProject("saras")}
             className="mt-auto px-4 rounded-pill"
             style={{ background: "#8B0000", border: "none" }}
           >
@@ -316,6 +320,7 @@ import Timebar from "../../modules/graph/timebar.js";
           <Button
             as={Link}
             to={withPrefix("/sa/home_sa")}
+            onClick={() => setCurrentProject("sa")}
             className="mt-auto px-4 rounded-pill"
             style={{ background: "#004080", border: "none" }}
           >
