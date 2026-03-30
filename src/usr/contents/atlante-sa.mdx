@@ -2,7 +2,7 @@
 title: "Atlante dell'Aniene"
 date: "2024-10-26"
 slug: "sa/atlante"
-description: "Atlante dell'Aniene'"
+description: "Atlante dell'Aniene"
 menu_position: 2
 project: "SA"
 ---
@@ -18,13 +18,15 @@ import {
 } from "../components/atlante_icons.js";
 import LegendFilter from "../components/LegendFilter.js";
 import Timebar from "../../modules/graph/timebar.js";
+import ProjectNavSync from "../components/ProjectNavSync.js";
+
+<ProjectNavSync />
+
 
 # Esplora l'atlante
 
 <div className="bg-light p-4 rounded shadow-sm text-center">
-  <strong>Atlante interattivo della Sabina – Progetto SA</strong><br/>
-  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed non nunc ac neque cursus egestas.
-  Nulla facilisi. Maecenas ac risus id lectus volutpat rhoncus.
+  <strong>Valle dell’Aniene</strong><br/>
   <hr />
   Vai subito a: 
   <a className="btn btn-sm btn-outline-secondary ms-2" href="#icone-luoghi">icone dei comuni</a>
@@ -32,7 +34,7 @@ import Timebar from "../../modules/graph/timebar.js";
 </div>
 
 <div className="text-end text-secondary">
-  Lorem ipsum dolor sit amet,<br/>consectetur adipiscing elit.<br/>Vivamus ac tellus dui 👇
+  Clicca sul selettore layer<br />per filtrare i monumenti in base<br />ai criteri stabiliti 👇
 </div>
 
 <div id="icone-luoghi">
@@ -119,39 +121,30 @@ import Timebar from "../../modules/graph/timebar.js";
   <Col md={12}>
     <div className="bg-light p-4 rounded shadow-sm">
       <div className="text-center">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer feugiat,
-        libero vel facilisis ullamcorper, neque justo ultrices felis, sed aliquet
-        orci turpis nec nulla.
+        Cliccando su un qualsiasi elemento, è possibile ottenere informazioni di base come:
+        <strong> Nome luogo</strong> e <strong> Caratteristica di dettaglio</strong>.
       </div>
       <hr />
       <div className="text-center">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Phasellus volutpat
-        nibh eget magna condimentum, vitae pulvinar erat placerat.
+        L'atlante consente inoltre di <strong>filtrare i risultati</strong>, inserendo un nome o restringendo l’arco cronologico di interesse.
       </div>
       <hr />
       <div className="text-center">
-        🔍 <strong>Lorem ipsum dolor sit amet</strong>, consectetur adipiscing elit.
-        Vivamus eget ante at ipsum iaculis fermentum.
+        🔍 <strong>Cliccando su "Dettagli"</strong>, si aprirà una scheda più approfondita con diverse informazioni.
       </div>
       <Accordion>
         <Accordion.Item eventKey="2">
           <Accordion.Header>🏗️ <strong>Dati relativi ai monumenti</strong></Accordion.Header>
           <Accordion.Body>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer a mi
-            lacus. In eget ornare urna. Suspendisse potenti.
-            <br/>
-            Aliquam erat volutpat. Vivamus commodo, orci a tristique tempor, ligula
-            orci vulputate orci, non posuere libero nulla in augue.
+            - <strong>Caratteristica di dettaglio</strong><br/>
+            - <strong>Anno di inizio</strong> e <strong>Periodo di fine</strong><br/>
+            - Collegamenti ai luoghi in cui il monumento è situato
           </Accordion.Body>
         </Accordion.Item>
         <Accordion.Item eventKey="3">
           <Accordion.Header>🗂️ <strong>Altre informazioni disponibili</strong></Accordion.Header>
           <Accordion.Body>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vestibulum ante
-            ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae;
-            <br/>
-            Sed tincidunt, sem ut blandit ultricies, nunc nisl fringilla augue, vitae
-            tempus nisl nibh sed nibh.
+            - <strong>Fonti</strong> · <strong>Persone</strong> · <strong>Itinerari</strong> · <strong>Note</strong> · <strong>Immagini</strong>
           </Accordion.Body>
         </Accordion.Item>
       </Accordion>

@@ -9,22 +9,21 @@ project: "SA"
 
 import { Card, Col, Row, Badge, OverlayTrigger, Tooltip, ButtonGroup, Button } from "react-bootstrap";
 import LogoBar from "../components/LogoBar";
+import ProjectNavSync from "../components/ProjectNavSync.js";
+
+<ProjectNavSync />
 
 <LogoBar />
 
-# NOME DEL PROGETTO DI SA
+# Il paesaggio sacrale lungo l'Aniene e la via Tiburtina Valeria
 
-Cultural Heritage Active Innovation for Sustainable Society  
-- Codice Progetto: `PE0000020`  
-- CUP: `B53C22003780006`  
-- Fondazione Changes, presso Sapienza Università di Roma  
+**Partenariato Esteso 5 (“CHANGES”)**  
+**Spoke 1:** Historical landscapes, traditions and cultural identities  
+**WP 5:** Archeologia del Sacro  
+**Linea tematica 4:** Il paesaggio sacrale lungo l'Aniene e la via Tiburtina Valeria (dall'alta Sabina all'Appennino): contesti archeologici e testi antichi  
 
-- Presidente: prof. Marco Mancini  
-- Spoke leader: Università di Bari "Aldo Moro"  
-- Coordinatore scientifico: prof. Giuliano Volpe  
-
-**WorkPackage 5 "Itinerari del Sacro lungo l'Aniene"**  
-- PI: prof. Orazio Carpenzano  
+- **Co-PI per il Dip. SA:** Andrea Cucchiarelli  
+- **PI per Sapienza:** Orazio Carpenzano  
 
 ---
 
@@ -36,62 +35,58 @@ Cultural Heritage Active Innovation for Sustainable Society
   >
     Dipartimento di Scienze dell’Antichità
   </a>
-  della Sapienza Università di Roma, ed è inserito nell’ambito di un intervento finanziato dal
-  Piano Nazionale di Ripresa e Resilienza (PNRR), promosso e coordinato dalla
-  <a
-    href="https://www.fondazionechanges.org"
-    className="text-decoration-none ms-1 text-primary"
-  >
-    Fondazione CHANGES
-  </a>
-  .
+  della Sapienza Università di Roma ed è inserito nell’ambito del Partenariato Esteso 5 “CHANGES”, nello Spoke 1 <em>Historical landscapes, traditions and cultural identities</em>, all’interno del WP 5 dedicato all’Archeologia del Sacro.
+</div>
+
+<div className="mb-3">
+  La linea tematica 4, dedicata a <em>Il paesaggio sacrale lungo l'Aniene e la via Tiburtina Valeria (dall'alta Sabina all'Appennino): contesti archeologici e testi antichi</em>, riunisce competenze archeologiche, topografiche e filologiche in un’infrastruttura di ricerca orientata alla raccolta, organizzazione e interpretazione dei dati.
 </div>
 
 <div className="my-5 border-top"></div>
 
-<ButtonGroup className="d-flex justify-content-center mb-5">
+<ButtonGroup className="d-flex justify-content-center mb-5 flex-wrap">
   <Button 
     variant="outline-primary" 
-    className="me-3 rounded-pill px-4 py-2" 
-    onClick={() => document.getElementById("responsabile-scientifico").scrollIntoView({ behavior: "smooth" })}>
-    Responsabili Scientifici
+    className="me-3 mb-2 rounded-pill px-4 py-2" 
+    onClick={() => document.getElementById("coordinamento").scrollIntoView({ behavior: "smooth" })}>
+    Coordinamento
   </Button>
   <Button 
     variant="outline-secondary" 
-    className="me-3 rounded-pill px-4 py-2" 
-    onClick={() => document.getElementById("collaboratori").scrollIntoView({ behavior: "smooth" })}>
-    Collaboratori Scientifici
+    className="me-3 mb-2 rounded-pill px-4 py-2" 
+    onClick={() => document.getElementById("massa-critica").scrollIntoView({ behavior: "smooth" })}>
+    Massa critica
   </Button>
   <Button 
     variant="outline-dark" 
-    className="rounded-pill px-4 py-2" 
-    onClick={() => document.getElementById("supervisori").scrollIntoView({ behavior: "smooth" })}>
-    Supervisori
+    className="mb-2 rounded-pill px-4 py-2" 
+    onClick={() => document.getElementById("collaboratori").scrollIntoView({ behavior: "smooth" })}>
+    Collaboratori scientifici
   </Button>
 </ButtonGroup>
 
-<div id="responsabile-scientifico" className="text-center my-5">
-  <Badge bg="primary" className="fs-5 px-3 py-2 rounded-pill">Responsabili scientifici</Badge>
+<div id="coordinamento" className="text-center my-5">
+  <Badge bg="primary" className="fs-5 px-3 py-2 rounded-pill">Coordinamento scientifico</Badge>
 </div>
 
 <Row className="g-4 mb-5 justify-content-center">
   {[
     {
       name: "Andrea Cucchiarelli",
-      subtitle: "Professore di Letteratura latina alla Sapienza Università di Roma",
+      subtitle: "Co-PI per il Dipartimento di Scienze dell’Antichità; Professore Ordinario di Lingua e Letteratura Latina presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
       img: "/images/a_cucchiarelli.png",
     },
     {
-      name: "Andrea Cardarelli",
-      subtitle: "Professore ordinario di Preistoria e Protostoria alla Sapienza Università di Roma",
+      name: "Orazio Carpenzano",
+      subtitle: "PI per Sapienza",
       link: "#",
-      img: "/images/a_cardarelli.png",
+      img: "/images/default_person.png",
     },
   ].map((person) => (
     <Col sm={6} md={5} lg={4} key={person.name}>
       <OverlayTrigger
-        overlay={<Tooltip id={`responsabile-${person.name}-tooltip`}>{person.subtitle}</Tooltip>}
+        overlay={<Tooltip id={`coordinamento-${person.name}-tooltip`}>{person.subtitle}</Tooltip>}
       >
         <a
           href={person.link}
@@ -138,36 +133,37 @@ Cultural Heritage Active Innovation for Sustainable Society
 
 <div className="my-5 border-top"></div>
 
-<div id="collaboratori" className="text-center my-5">
-  <Badge bg="secondary" className="fs-5 px-3 py-2 rounded-pill">Collaboratori Scientifici</Badge>
+<div id="massa-critica" className="text-center my-5">
+  <Badge bg="secondary" className="fs-5 px-3 py-2 rounded-pill">Massa critica</Badge>
 </div>
 
 <Row className="g-4 mb-5 justify-content-center">
   {[
     {
-      name: "Federico Corradi",
+      name: "Andrea Cardarelli",
       subtitle:
-        "Dottorando in Archeologia (curriculum Etruscologia) presso la Sapienza Università di Roma",
+        "Professore Ordinario di Preistoria e Protostoria presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
-      img: "/images/f_corradi.jpg",
+      img: "/images/a_cardarelli.png",
     },
     {
-      name: "Martina Farese",
+      name: "Andrea Cucchiarelli",
       subtitle:
-        "Docente presso il Dipartimento di Lettere e culture moderne della Sapienza Università di Roma",
+        "Professore Ordinario di Lingua e Letteratura Latina presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
-      img: "/images/m_farese.png",
+      img: "/images/a_cucchiarelli.png",
     },
-    { name: "F. Franciotti", subtitle: "", link: "#", img: "/images/f_franciotti.png" },
-    { name: "G. Galanti", subtitle: "", link: "#", img: "/images/g_galanti.png" },
-    { name: "C. Ilari", subtitle: "", link: "#", img: "/images/c_ilari.png" },
-    { name: "A. Medici", subtitle: "", link: "#", img: "/images/a_medici.png" },
-    { name: "F. Moschetto", subtitle: "", link: "#", img: "/images/f_moschetto.png" },
-    { name: "N. Sabina", subtitle: "", link: "#", img: "/images/n_sabina.png" },
+    {
+      name: "Giorgia Annoscia",
+      subtitle:
+        "Professore Associato di Archeologia cristiana e medievale presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/gm_annoscia.png",
+    },
   ].map((person) => (
     <Col xs={6} md={4} lg={3} key={person.name}>
       <OverlayTrigger
-        overlay={<Tooltip id={`${person.name}-tooltip`}>{person.subtitle}</Tooltip>}
+        overlay={<Tooltip id={`${person.name}-massa-tooltip`}>{person.subtitle}</Tooltip>}
       >
         <a
           href={person.link}
@@ -214,60 +210,123 @@ Cultural Heritage Active Innovation for Sustainable Society
 
 <div className="my-5 border-top"></div>
 
-<div id="supervisori" className="text-center my-5">
-  <Badge bg="dark" className="fs-5 px-3 py-2 rounded-pill">Supervisori</Badge>
+<div id="collaboratori" className="text-center my-5">
+  <Badge bg="dark" className="fs-5 px-3 py-2 rounded-pill">Collaboratori scientifici</Badge>
 </div>
 
 <Row className="g-4 mb-5 justify-content-center">
   {[
     {
-      name: "Luca Alessandri",
+      name: "Andrea Cucchiarelli",
       subtitle:
-        "Archeologo, specialista della protostoria dell’Italia centrale, collaboratore della Sapienza Università di Roma",
+        "Professore Ordinario di Lingua e Letteratura Latina presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
-      img: "/images/l_alessandri.png",
+      img: "/images/a_cucchiarelli.png",
+    },
+    {
+      name: "Andrea Cardarelli",
+      subtitle:
+        "Professore Ordinario di Preistoria e Protostoria presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/a_cardarelli.png",
     },
     {
       name: "Giorgia Maria Annoscia",
       subtitle:
-        "Professore associato di Archeologia cristiana, tardoantica e medievale presso il Dipartimento di Scienze dell’Antichità, Facoltà di Lettere e Filosofia, Sapienza Università di Roma",
+        "Professore Associato di Archeologia cristiana e medievale presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
       img: "/images/gm_annoscia.png",
     },
     {
       name: "Maria Cristina Biella",
       subtitle:
-        "Archeologa, ricercatrice in Civiltà dell’Italia preromana ed Etruscologia alla Sapienza Università di Roma",
+        "Professore Associato di Archeologia dell’Italia preromana ed Etruscologia presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
       img: "/images/mc_biella.png",
     },
     {
       name: "Giuseppe La Bua",
       subtitle:
-        "Professore associato di Lingua e letteratura latina presso la Sapienza Università di Roma",
+        "Professore Associato di Lingua e Letteratura Latina presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
       img: "/images/g_labua.png",
     },
     {
       name: "Domenico Palombi",
       subtitle:
-        "Professore associato di Archeologia classica presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+        "Professore Associato di Rilievo e Analisi Tecnica dei Monumenti Antichi presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
       img: "/images/d_palombi.png",
     },
     {
       name: "Alessandra Ten",
       subtitle:
-        "Professoressa associata di Rilievo e analisi tecnica dei monumenti antichi alla Sapienza Università di Roma",
+        "Professore Associato di Archeologia Classica presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
       img: "/images/a_ten.png",
     },
     {
-      name: "Francesco Ursini",
+      name: "Luca Alessandri",
       subtitle:
-        "Professore associato di Lingua e letteratura latina presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+        "Ricercatore presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "https://www.alessandriluca.com",
+      img: "/images/l_alessandri.png",
+    },
+    {
+      name: "Federico Corradi",
+      subtitle:
+        "Borsista presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
       link: "#",
-      img: "/images/f_ursini.png",
+      img: "/images/corradi.jpg",
+    },
+    {
+      name: "Martina Farese",
+      subtitle:
+        "Assegnista presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/farese.jpg",
+    },
+    {
+      name: "Aurora Medici",
+      subtitle:
+        "Borsista presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/Medici.jpg",
+    },
+    {
+      name: "Francesco Moschetto",
+      subtitle:
+        "Assegnista presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/moschetto.jpg",
+    },
+    {
+      name: "Flaviano Franciotti",
+      subtitle:
+        "Borsista presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/f_franciotti.png",
+    },
+    {
+      name: "Giulia Galanti",
+      subtitle:
+        "Borsista presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/g_galanti.png",
+    },
+    {
+      name: "Carolina Ilari",
+      subtitle:
+        "Borsista presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/c_ilari.png",
+    },
+    {
+      name: "Niccolò Sabina",
+      subtitle:
+        "Borsista presso il Dipartimento di Scienze dell’Antichità della Sapienza Università di Roma",
+      link: "#",
+      img: "/images/sabina.jpg",
     },
   ].map((person) => (
     <Col xs={6} md={4} lg={3} key={person.name}>
