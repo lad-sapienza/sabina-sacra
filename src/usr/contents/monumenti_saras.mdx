@@ -10,8 +10,11 @@ project: "SARAS"
 import { DataTb } from "../../modules/scms";
 import { Link } from "gatsby";
 import { Row, Col, Accordion } from "react-bootstrap";
-import Collabora from "../components/collabora"
+import Collabora from "../components/collabora";
 import ProjectNavSync from "../components/ProjectNavSync.js";
+import WikimediaImage, {
+  WIKIMEDIA_PLACEHOLDER,
+} from "../components/WikimediaImage.js";
 
 <ProjectNavSync />
 
@@ -22,24 +25,29 @@ import ProjectNavSync from "../components/ProjectNavSync.js";
     <div className="bg-light p-4 rounded-3 mb-4 shadow-sm">
       <h4 className="text-muted mb-3">Patrimonio storico-religioso</h4>
       <p>
-        Questa sezione raccoglie i principali monumenti legati alla sfera del sacro nell'area della Sabina, 
-        testimonianze preziose di un patrimonio artistico e religioso che spazia dall'epoca pagana a quella cristiana.
+        Questa sezione raccoglie i principali monumenti legati alla sfera del
+        sacro nell'area della Sabina, testimonianze preziose di un patrimonio
+        artistico e religioso che spazia dall'epoca pagana a quella cristiana.
       </p>
       <p>
-        Dai templi antichi alle chiese medievali, questi luoghi rappresentano un ponte tra passato e presente, 
-        offrendo spunti per comprendere l'evoluzione spirituale e culturale del territorio.
+        Dai templi antichi alle chiese medievali, questi luoghi rappresentano un
+        ponte tra passato e presente, offrendo spunti per comprendere
+        l'evoluzione spirituale e culturale del territorio.
       </p>
       <Accordion className="mt-3">
         <Accordion.Item eventKey="0">
           <Accordion.Header>Informazioni sulla ricerca</Accordion.Header>
           <Accordion.Body>
             <p>
-              La tabella è ordinabile per nome, località, tipologia e periodo. Cliccare sull'intestazione di colonna 
-              per cambiare l'ordinamento. Per visualizzare i dettagli completi di ciascun monumento, cliccare sul suo nome.
+              La tabella è ordinabile per nome, località, tipologia e periodo.
+              Cliccare sull'intestazione di colonna per cambiare l'ordinamento.
+              Per visualizzare i dettagli completi di ciascun monumento,
+              cliccare sul suo nome.
             </p>
             <p className="mb-0">
               <i className="bi bi-info-circle me-2"></i>
-              Alcuni monumenti potrebbero non avere tutte le informazioni complete
+              Alcuni monumenti potrebbero non avere tutte le informazioni
+              complete
             </p>
           </Accordion.Body>
         </Accordion.Item>
@@ -52,8 +60,8 @@ import ProjectNavSync from "../components/ProjectNavSync.js";
         directus: {
           table: "luogo_di_interesse",
           queryString:
-            "filter[tipologia][_eq]=monumento&filter[project_group][_eq]=SARAS&fields=id,nome_luogo,project_group,tipo_monumento,anno_inizio,periodo_fine,caratteristica_di_dettaglio,link_immagine,fa_parte_di.nome_luogo,fa_parte_di.toponimo,fa_parte_di.localita&limit=-1"
-        }
+            "filter[tipologia][_eq]=monumento&filter[project_group][_eq]=SARAS&fields=id,nome_luogo,project_group,tipo_monumento,anno_inizio,periodo_fine,caratteristica_di_dettaglio,link_immagine,fa_parte_di.nome_luogo,fa_parte_di.toponimo,fa_parte_di.localita&limit=-1",
+        },
       }}
       striped
       highlightOnHover
@@ -61,63 +69,54 @@ import ProjectNavSync from "../components/ProjectNavSync.js";
       customStyles={{
         headCells: {
           style: {
-            backgroundColor: '#a81c1c',
-            color: 'white',
-            fontWeight: 'bold',
-            fontSize: '1rem',
+            backgroundColor: "#a81c1c",
+            color: "white",
+            fontWeight: "bold",
+            fontSize: "1rem",
           },
         },
         cells: {
           style: {
-            padding: '12px 15px',
-            verticalAlign: 'middle',
+            padding: "12px 15px",
+            verticalAlign: "middle",
           },
         },
         striped: {
-          default: { style: { backgroundColor: '#f8f9fa' } },
-          striped:  { style: { backgroundColor: '#ffffff' } }
-        }
+          default: { style: { backgroundColor: "#f8f9fa" } },
+          striped: { style: { backgroundColor: "#ffffff" } },
+        },
       }}
       defaultSortField="nome_luogo"
       defaultSortAsc
       columns={[
         {
-          cell: row => row.link_immagine ? (
-            <img 
-              src={
-                row.link_immagine?.includes("upload.wikimedia.org/wikipedia/commons/")
-                  ? `https://upload.wikimedia.org/wikipedia/commons/thumb/${row.link_immagine.split("/")[row.link_immagine.split("/").length - 3]}/${row.link_immagine.split("/")[row.link_immagine.split("/").length - 2]}/${row.link_immagine.split("/").pop()}/400px-${row.link_immagine.split("/").pop()}`
-                  : row.link_immagine?.includes("commons.wikimedia.org/wiki/File:")
-                  ? `https://commons.wikimedia.org/wiki/Special:FilePath/${decodeURIComponent(row.link_immagine.split("File:").pop().split("?")[0])}`
-                  : row.link_immagine?.includes("#/media/File:")
-                  ? `https://commons.wikimedia.org/wiki/Special:FilePath/${decodeURIComponent(row.link_immagine.split("#/media/File:").pop().split("/")[0].split("?")[0])}`
-                  : row.link_immagine
-              }
-              alt={`${row.nome_luogo} - anteprima`}
-              style={{
-                width: '80px',
-                height: '60px',
-                objectFit: 'cover',
-                borderRadius: '4px',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.1)',
-              }}
-              onError={(e) => {
-                e.target.onerror = null; 
-                e.target.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="80" height="60" viewBox="0 0 80 60"%3E%3Crect width="80" height="60" fill="%23e9ecef"/%3E%3Ctext x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%236c757d" font-family="Arial"%3ENo image%3C/text%3E%3C/svg%3E'
-              }}
-            />  
-          ) : (
-            <span className="badge bg-secondary">Nessuna immagine</span>
-          ),
-          width: '10%',
+          cell: (row) =>
+            row.link_immagine ? (
+              <WikimediaImage
+                url={row.link_immagine}
+                alt={`${row.nome_luogo} - anteprima`}
+                width={400}
+                fallback={WIKIMEDIA_PLACEHOLDER}
+                imgStyle={{
+                  width: "80px",
+                  height: "60px",
+                  objectFit: "cover",
+                  borderRadius: "4px",
+                  boxShadow: "0 2px 4px rgba(0,0,0,0.1)",
+                }}
+              />
+            ) : (
+              <span className="badge bg-secondary">Nessuna immagine</span>
+            ),
+          width: "10%",
           center: true,
           ignoreRowClick: true,
         },
         {
           name: <span className="text-white">Monumento</span>,
-          selector: row => row.nome_luogo || "", // Per l'ordinamento
-          cell: row => (
-            <Link 
+          selector: (row) => row.nome_luogo || "",
+          cell: (row) => (
+            <Link
               to={`/monumento/?tb=luogo_di_interesse&id=${row.id}`}
               className="fw-semibold text-primary"
             >
@@ -126,30 +125,36 @@ import ProjectNavSync from "../components/ProjectNavSync.js";
           ),
           sortable: true,
           wrap: true,
-          width: '20%',
+          width: "20%",
         },
         {
           name: <span className="text-white">Località</span>,
-          selector: row => row.fa_parte_di?.nome_luogo || "", // Per l'ordinamento
-          cell: row => row.fa_parte_di ? (
-            <div>
-              <div>{row.fa_parte_di.nome_luogo || "ND"}{row.fa_parte_di.localita ? ` (${row.fa_parte_di.localita})` : ''}</div>
-              {row.fa_parte_di.toponimo && (
-                <small className="text-muted">
-                  {row.fa_parte_di.toponimo}
-                </small>
-              )}
-            </div>
-          ) : (
-            <span className="text-muted">Nessun luogo padre</span>
-          ),
-          width: '25%',
+          selector: (row) => row.fa_parte_di?.nome_luogo || "",
+          cell: (row) =>
+            row.fa_parte_di ? (
+              <div>
+                <div>
+                  {row.fa_parte_di.nome_luogo || "ND"}
+                  {row.fa_parte_di.localita
+                    ? ` (${row.fa_parte_di.localita})`
+                    : ""}
+                </div>
+                {row.fa_parte_di.toponimo && (
+                  <small className="text-muted">
+                    {row.fa_parte_di.toponimo}
+                  </small>
+                )}
+              </div>
+            ) : (
+              <span className="text-muted">Nessun luogo padre</span>
+            ),
+          width: "25%",
           sortable: true,
         },
         {
           name: <span className="text-white">Tipologia</span>,
-          selector: row => row.tipo_monumento || "", // Per l'ordinamento
-          cell: row => (
+          selector: (row) => row.tipo_monumento || "",
+          cell: (row) => (
             <div>
               <div>{row.tipo_monumento || "ND"}</div>
               {row.caratteristica_di_dettaglio && (
@@ -160,30 +165,31 @@ import ProjectNavSync from "../components/ProjectNavSync.js";
             </div>
           ),
           sortable: true,
-          width: '20%',
+          width: "20%",
         },
         {
           name: <span className="text-white">Periodo</span>,
-          selector: row => row.anno_inizio || 0, // Per l'ordinamento
-          cell: row => {
+          selector: (row) => row.anno_inizio || 0,
+          cell: (row) => {
             const currentYear = new Date().getFullYear();
-            const showEndYear = row.periodo_fine && row.periodo_fine <= currentYear;
-            
+            const showEndYear =
+              row.periodo_fine && row.periodo_fine <= currentYear;
+
             return (
               <div>
                 {row.anno_inizio || "ND"}
-                {showEndYear ? ` — ${row.periodo_fine}` : ''}
+                {showEndYear ? ` — ${row.periodo_fine}` : ""}
                 {!row.anno_inizio && !row.periodo_fine && "ND"}
               </div>
             );
           },
           sortable: true,
-          width: '25%',
+          width: "25%",
           center: true,
-        }
+        },
       ]}
     />
   </Col>
 </Row>
 
-  <Collabora />
+<Collabora />
